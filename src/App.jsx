@@ -10,7 +10,9 @@ import Signup from "./components/Signup/signup"
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute"
 import Subscription from "./components/Subscription/subscription"
 import Chat from "./components/Chat/chat"
-import Feed from "./components/Feed/feed"
+import Home from "./components/Home/home"
+
+
 
 const App = () => {
 
@@ -23,7 +25,7 @@ const App = () => {
          <Route path="/chat/:id" element={<ProtectedRoute><Chat/></ProtectedRoute>}/>
         <Route path="/subscription" element={<ProtectedRoute><Subscription/></ProtectedRoute>}/>
         <Route path="/signup" element={<Signup/>}/>
-        <Route path="/feed" element={<ProtectedRoute><Feed/></ProtectedRoute>}/>
+        <Route path="/feed" element={<ProtectedRoute><Home/></ProtectedRoute>}/>
         <Route path="/connections" element={<ProtectedRoute><Connections/></ProtectedRoute>}/>
         <Route path="/requests" element={<ProtectedRoute><Requests/></ProtectedRoute>}/>
       </Routes>
