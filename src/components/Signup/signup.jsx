@@ -2,7 +2,7 @@
 import { useState, } from "react"
 
 import Cookies from 'js-cookie'
-import "./Signup.css";
+import "./signup.css";
 import { Navigate } from "react-router-dom";
 
 const Signup = () => {
