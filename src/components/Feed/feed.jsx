@@ -20,7 +20,7 @@ const Feed = () => {
       }
 
       try {
-        const url = "https://jobbybackend-1.onrender.com//feed";
+        const url = "https://jobbybackend-1.onrender.com/feed";
 
         const options = {
           method: "GET",
