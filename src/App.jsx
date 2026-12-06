@@ -3,7 +3,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import Login from "./components/login/login"
 import User from "./components/User/user"
-import Home from "./components/home/home"
+
 import Connections from "./components/Connections/connections"
 import Requests from "./components/Requests/requests"
 import Signup from "./components/Signup/signup"
