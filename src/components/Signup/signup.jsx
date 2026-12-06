@@ -49,7 +49,7 @@ const Signup = () => {
             };
 
             const response = await fetch(
-                "http://localhost:3000/signup",
+                "https://jobbybackend-1.onrender.com/signup",
                 {
                     method: "POST",
                     headers: {

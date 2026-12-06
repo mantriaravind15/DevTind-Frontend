@@ -11,7 +11,7 @@ const Connections = () => {
     const getConnections = async () => {
         try {
             const token = Cookies.get("jwt_token")
-            const connectionUrl = "http://localhost:3000/user/connections/"
+            const connectionUrl = "https://jobbybackend-1.onrender.com/user/connections/"
 
             const options = {
                 headers: {

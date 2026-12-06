@@ -20,7 +20,7 @@ const Feed = () => {
       }
 
       try {
-        const url = "http://localhost:3000/users/feed/";
+        const url = "https://jobbybackend-1.onrender.com//feed";
 
         const options = {
           method: "GET",
@@ -67,7 +67,7 @@ const onInterested = async (id) => {
         const token = Cookies.get("jwt_token")
         const status = "intrested"
 
-        const url = `http://localhost:3000/request/send/${status}/${id}`
+        const url = `https://jobbybackend-1.onrender.com/request/send/${status}/${id}`
 
         const options = {
             method: "POST",
