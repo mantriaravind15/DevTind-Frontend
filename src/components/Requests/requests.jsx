@@ -12,7 +12,7 @@ const Requests = () => {
     try {
         const token = Cookies.get("jwt_token")
 
-        const url = `http://localhost:3000/request/review/accepted/${id}`
+        const url = `https://jobbybackend-1.onrender.com/request/review/accepted/${id}`
 
         const options = {
             method: "POST",
@@ -43,7 +43,7 @@ const Requests = () => {
     const getConnections = async () => {
         try {
             const token = Cookies.get("jwt_token")
-            const connectionUrl = "http://localhost:3000/user/requests/received/"
+            const connectionUrl = "https://jobbybackend-1.onrender.com/user/requests/received/"
 
             const options = {
                 headers: {
