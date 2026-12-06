@@ -1,0 +1,184 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #f3f5fa;
+  color: #202b45;
+}
+
+.user-container {
+  min-height: 100vh;
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 650px;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 35px rgba(30, 50, 90, 0.09);
+}
+
+/* Profile Header */
+
+.profile-header {
+  background: linear-gradient(135deg, #536dfe, #805ad5);
+  padding: 40px 30px 35px;
+  text-align: center;
+  color: white;
+}
+
+.profile-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 5px solid white;
+  object-fit: cover;
+  background: #e9e9e9;
+  margin-bottom: 15px;
+}
+
+.profile-header h1 {
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.profile-header p {
+  font-size: 14px;
+  color: #e9eaff;
+}
+
+/* Personal Information */
+
+.info-section {
+  padding: 30px;
+}
+
+.section-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #253354;
+  margin-bottom: 25px;
+}
+
+.info-item {
+  padding: 15px 18px;
+  background: #f7f8fc;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #edf0f7;
+}
+
+.info-item p:first-child {
+  color: #818ba2;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.info-item p:last-child {
+  font-size: 15px;
+  font-weight: 600;
+  color: #293754;
+  overflow-wrap: anywhere;
+}
+
+/* Account Settings */
+
+.settings-section {
+  padding: 0 30px 30px;
+}
+
+.settings-section h2 {
+  font-size: 21px;
+  margin-bottom: 18px;
+  color: #253354;
+}
+
+.password-btn {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e1e6f2;
+  background: #f7f8fc;
+  border-radius: 12px;
+  color: #536dfe;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.password-btn:hover {
+  background: #eef0ff;
+  border-color: #536dfe;
+}
+
+/* Logout */
+
+.logout-section {
+  padding: 0 30px 30px;
+}
+
+.profile-logout-btn {
+  width: 100%;
+  padding: 15px;
+  background: #fff0f0;
+  color: #e54848;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.profile-logout-btn:hover {
+  background: #ffe0e0;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media screen and (max-width: 600px) {
+  .user-container {
+    padding: 20px 12px;
+  }
+
+  .profile-header {
+    padding: 30px 15px;
+  }
+
+  .profile-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-header h1 {
+    font-size: 23px;
+  }
+
+  .info-section {
+    padding: 22px 18px;
+  }
+
+  .settings-section,
+  .logout-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .section-title,
+  .settings-section h2 {
+    font-size: 19px;
+  }
+}

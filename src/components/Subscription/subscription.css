@@ -1,0 +1,72 @@
+
+.subscription-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 50px 20px;
+    flex-wrap: nowrap;
+}
+
+.subscription-card {
+    width: 350px;
+    padding: 30px;
+    border-radius: 12px;
+    background-color: white;
+    border: 1px solid #ddd;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.subscription-card h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.subscription-card ul {
+    padding-left: 20px;
+    line-height: 2.2;
+    color: #555;
+}
+
+.subscription-card button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.silver {
+    border-top: 5px solid #a8a8a8;
+}
+
+.silver button {
+    background-color: #64748b;
+}
+
+.gold {
+    border-top: 5px solid #eab308;
+}
+
+.gold button {
+    background-color: #d4a017;
+}
+
+.subscription-card button:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+    .subscription-container {
+        flex-wrap: wrap;
+    }
+
+    .subscription-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}

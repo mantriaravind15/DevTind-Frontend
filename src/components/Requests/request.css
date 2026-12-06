@@ -1,0 +1,142 @@
+
+/* Main container */
+.requests-container {
+    min-height: 100vh;
+    padding: 40px 8%;
+    background: #f5f7fb;
+}
+
+/* Page heading */
+.requests-container h1 {
+    text-align: center;
+    font-size: 30px;
+    color: #1e293b;
+    margin-bottom: 35px;
+    font-weight: 700;
+}
+
+/* Requests grid */
+.requests-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Request card */
+.request-card {
+    background: #ffffff;
+    padding: 25px 20px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.request-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile image */
+.request-card img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e0e7ff;
+    margin-bottom: 15px;
+}
+
+/* User name */
+.request-card p {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+/* Buttons container */
+.request-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Common button styles */
+.request-buttons button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Accept button */
+
+/* Accept Button */
+.accept-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.accept-btn:hover {
+    background: linear-gradient(135deg, #1e40af, #1e3a8a);
+    transform: translateY(-2px);
+}
+
+/* Reject Button */
+.reject-btn {
+    background: #f3e8ff;
+    color: #9333ea;
+    border: 1px solid #d8b4fe;
+    padding: 11px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.reject-btn:hover {
+    background: #9333ea;
+    color: #ffffff;
+    border-color: #9333ea;
+    transform: translateY(-2px);
+}
+
+
+/* Empty requests */
+.no-requests {
+    text-align: center;
+    color: #64748b;
+    font-size: 18px;
+    margin-top: 50px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .requests-container {
+        padding: 25px 15px;
+    }
+
+    .requests-container h1 {
+        font-size: 24px;
+    }
+
+    .requests-list {
+        grid-template-columns: 1fr;
+    }
+}

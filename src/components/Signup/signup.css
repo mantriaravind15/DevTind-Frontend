@@ -1,0 +1,137 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+.signup-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background:
+        radial-gradient(circle at top left, #26365c 0%, transparent 40%),
+        linear-gradient(135deg, #101729, #18233b 60%, #111827);
+    font-family: 'Inter', sans-serif;
+}
+
+.signup-form {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.signup-form h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #172033;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.signup-form > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #7b8495;
+    font-size: 14px;
+    margin: -8px 0 12px;
+}
+
+.signup-form input,
+.signup-form select,
+.signup-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+    border: 1px solid #e1e5ed;
+    border-radius: 10px;
+    background: #f9fafc;
+    color: #202b40;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.signup-form input::placeholder,
+.signup-form textarea::placeholder {
+    color: #929bad;
+}
+
+.signup-form input:focus,
+.signup-form select:focus,
+.signup-form textarea:focus {
+    background: #ffffff;
+    border-color: #e94057;
+    box-shadow: 0 0 0 4px rgba(233, 64, 87, 0.10);
+}
+
+.signup-form textarea {
+    grid-column: 1 / -1;
+    min-height: 95px;
+    resize: vertical;
+}
+
+.signup-form input[name="photoUrl"],
+.signup-form input[name="skills"] {
+    grid-column: 1 / -1;
+}
+
+.signup-form button {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 15px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f04462, #d92d50);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 7px 18px rgba(233, 64, 87, 0.22);
+}
+
+.signup-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(233, 64, 87, 0.3);
+}
+
+.signup-form button:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+    .signup-container {
+        padding: 25px 14px;
+    }
+
+    .signup-form {
+        grid-template-columns: 1fr;
+        padding: 25px 20px;
+        gap: 14px;
+    }
+
+    .signup-form h2 {
+        font-size: 25px;
+    }
+
+    .signup-form textarea,
+    .signup-form input[name="photoUrl"],
+    .signup-form input[name="skills"] {
+        grid-column: 1;
+    }
+}
