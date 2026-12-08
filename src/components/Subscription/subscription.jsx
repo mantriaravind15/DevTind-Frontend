@@ -10,7 +10,7 @@ const Subscription = () => {
     const handleBuyClick=async(type)=>{
         try {
             const token=Cookies.get("jwt_token")
-            const url="http://localhost:3000/payment/create"
+            const url="https://jobbybackend-1.onrender.com/payment/create"
             const options={
                 method:"POST",
                 body:JSON.stringify({
