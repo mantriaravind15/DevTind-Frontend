@@ -57,7 +57,7 @@ const Subscription = () => {
                         setMessage("Payment received. Verifying...");
 
                         const verifyResponse = await fetch(
-                            "https://jobbybackend-1.onrender.com/payment/verify",
+                            "https://jobbybackend-1.onrender.com/payment/webhook",
                             {
                                 method: "POST",
                                 headers: {
