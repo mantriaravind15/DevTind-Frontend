@@ -8,8 +8,24 @@ const Subscription = () => {
     const [message, setMessage] = useState("");
 
     const handleBuyClick = async (type) => {
+        const token = Cookies.get("jwt_token");
+        const verifyPayment="https://jobbybackend-1.onrender.com/payment/webhook"
+        const options={
+            method:"POST",
+              headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+               
+
+        }
+         const res=await fetch(verifyPayment,options)
+                const data=res.json()
+                console.log(data)
+
+        
         try {
-            const token = Cookies.get("jwt_token");
+           
 
             const url = "https://jobbybackend-1.onrender.com/payment/create";
 
@@ -50,33 +66,6 @@ const Subscription = () => {
                 theme: {
                     color: "#F37254"
                 },
-
-                // Payment success callback
-handler: async (paymentResponse) => {
-    const response = await fetch(
-        "https://jobbybackend-1.onrender.com/payment/webhook",
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                razorpay_order_id:
-                    paymentResponse.razorpay_order_id,
-
-                razorpay_payment_id:
-                    paymentResponse.razorpay_payment_id,
-
-                razorpay_signature:
-                    paymentResponse.razorpay_signature
-            })
-        }
-    );
-
-    const data = await response.json();
-    console.log(data);
-}
             };
 
             const rzp = new window.Razorpay(options);
