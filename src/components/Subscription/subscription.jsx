@@ -1,87 +1,53 @@
 
-import { useState } from "react";
+// import { useState } from "react";
 import Navbar from "../Navbar/navbar";
 import Cookies from "js-cookie";
 import "./subscription.css";
 
+
 const Subscription = () => {
-    const [message, setMessage] = useState("");
 
-    const handleBuyClick = async (type) => {
-        const token = Cookies.get("jwt_token");
-        const verifyPayment="https://jobbybackend-1.onrender.com/payment/webhook"
-        const options={
-            method:"POST",
-              headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`
-                },
-               
-
-        }
-         const res=await fetch(verifyPayment,options)
-                const data=res.json()
-                console.log(data)
-
-        
+    const handleBuyClick=async(type)=>{
         try {
+            const token=Cookies.get("jwt_token")
+            const url="http://localhost:3000/payment/create"
+            const options={
+                method:"POST",
+                body:JSON.stringify({
+                    membershipType:type
+                }),
+                headers:{
+                    'Content-Type':'application/json',
+                    Authorization:`Bearer ${token}`
+                }
            
-
-            const url = "https://jobbybackend-1.onrender.com/payment/create";
-
-            const opt = {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: `Bearer ${token}`
-                },
-                body: JSON.stringify({
-                    membershipType: type
-                })
-            };
-
-            const response = await fetch(url, opt);
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Order creation failed");
             }
+                 const res=await fetch(url,options)
+                const data=await res.json()
+                console.log(data)
+                const opt={
+                    key:data.keyId,
+                    currency:data.res.currency,
+                    order_id:data.res.order_id,
+                    prefill:{
+                        name:data.res.notes.firstName+" "+data.res.notes.lastName,
+                        email:data.res.notes.emailId
+                    },
+                    name:"Dev Tinder",
+                    description:"Connecting to developers",
+                    theme:{
+                        color:"#F3754"
+                    }
 
-            const { amount, currency, notes, orderId, keyId } = data;
-
-            const options = {
-                key: keyId,
-                amount,
-                currency,
-                name: "Dev Tinder",
-                description: "Connect to other developers",
-                order_id: orderId,
-
-                prefill: {
-                    name: notes.firstName + " " + notes.lastName,
-                    email: notes.emailId,
-                    contact: "9999999999"
-                },
-
-                theme: {
-                    color: "#F37254"
-                },
-            };
-
-            const rzp = new window.Razorpay(options);
-
-            rzp.on("payment.failed", (response) => {
-                setMessage(
-                    response.error.description || "Payment failed"
-                );
-            });
-
-            rzp.open();
-
+                }
+                 const rzp= new window.Razorpay(opt)
+                 rzp.open()
         } catch (error) {
-            setMessage(error.message);
+            console.log(error)
         }
-    };
+      
+    }
+    
 
     return (
         <>
@@ -118,10 +84,7 @@ const Subscription = () => {
                     </button>
                 </div>
 
-                {message && (
-                    <p className="payment-status">{message}</p>
-                )}
-
+               
             </div>
         </>
     );
