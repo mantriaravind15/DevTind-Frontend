@@ -54,7 +54,7 @@ const Subscription = () => {
                 // Payment success callback
 handler: async (paymentResponse) => {
     const response = await fetch(
-        "https://jobbybackend-1.onrender.com/payment/verify",
+        "https://jobbybackend-1.onrender.com/payment/webhook",
         {
             method: "POST",
             headers: {
