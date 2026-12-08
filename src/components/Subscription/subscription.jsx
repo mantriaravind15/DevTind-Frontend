@@ -52,49 +52,31 @@ const Subscription = () => {
                 },
 
                 // Payment success callback
-                handler: async (paymentResponse) => {
-                    try {
-                        setMessage("Payment received. Verifying...");
+handler: async (paymentResponse) => {
+    const response = await fetch(
+        "https://jobbybackend-1.onrender.com/payment/verify",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                razorpay_order_id:
+                    paymentResponse.razorpay_order_id,
 
-                        const verifyResponse = await fetch(
-                            "https://jobbybackend-1.onrender.com/payment/webhook",
-                            {
-                                method: "POST",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    Authorization: `Bearer ${token}`
-                                },
-                                body: JSON.stringify({
-                                    razorpay_order_id:
-                                        paymentResponse.razorpay_order_id,
+                razorpay_payment_id:
+                    paymentResponse.razorpay_payment_id,
 
-                                    razorpay_payment_id:
-                                        paymentResponse.razorpay_payment_id,
+                razorpay_signature:
+                    paymentResponse.razorpay_signature
+            })
+        }
+    );
 
-                                    razorpay_signature:
-                                        paymentResponse.razorpay_signature
-                                })
-                            }
-                        );
-
-                        const verifyData = await verifyResponse.json();
-
-                        if (!verifyResponse.ok) {
-                            throw new Error(
-                                verifyData.message || "Verification failed"
-                            );
-                        }
-
-                        setMessage(
-                            "Payment successful! Your " +
-                            verifyData.memberShipType +
-                            " membership is activated."
-                        );
-
-                    } catch (error) {
-                        setMessage(error.message);
-                    }
-                }
+    const data = await response.json();
+    console.log(data);
+}
             };
 
             const rzp = new window.Razorpay(options);
