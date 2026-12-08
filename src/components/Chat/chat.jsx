@@ -1,16 +1,27 @@
 import { useParams } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 import { useEffect } from "react";
+import Cookies from 'js-cookie'
 import Navbar from "../Navbar/navbar";
 import { io } from "socket.io-client";
 import "./chat.css";
 
 const Chat = () => {
-    const { targetId } = useParams();
+    const  targetId  = useParams();
+
+        const token = Cookies.get("jwt_token");
+
+    const decodedToken = jwtDecode(token);
+
+    const loggedInUserId = decodedToken._id;
+
+    console.log("Logged In User ID:", loggedInUserId);
+    console.log("Target User ID:", targetId.id);
 
     useEffect(() => {
-        const socketConnection = io("http://localhost:3000");
+        const socketConnection = io("https://jobbybackend-1.onrender.com/");
 
-        socketConnection.emit("joinChat", { targetId });
+        socketConnection.emit("joinChat", { targetId,loggedInUserId });
 
         return () => {
             socketConnection.disconnect();
