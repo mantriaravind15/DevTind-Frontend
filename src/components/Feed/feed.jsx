@@ -67,7 +67,7 @@ const onInterested = async (id) => {
         const token = Cookies.get("jwt_token")
         const status = "intrested"
 
-        const url = `https://jobbybackend-1.onrender.com/user/request/send/${status}/${id}`
+        const url = `https://jobbybackend-1.onrender.com/request/send/${status}/${id}`
 
         const options = {
             method: "POST",
