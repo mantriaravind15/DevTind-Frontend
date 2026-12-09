@@ -9,80 +9,78 @@ const Subscription = () => {
 
     const handleBuyClick = async (membershipType) => {
         try {
-            const token=Cookies.get("jwt_token")
-    const url="https://jobbybackend-1.onrender.com/payment/create"
-    const options={
-        method:"POST",
-        headers:{
-            "Content-Type":"application/json",
-            Authorization:`Bearer ${token}`
-        },
-        body:JSON.stringify({membershipType})
-    }
-    const res=await fetch(url,options)
-    const result=await res.json()
-   
-    const {amount,currency,orderId,keyId}=result.data
-   console.log(result)
+            setLoading(true);
 
-const op = {
-    key: keyId,
-    amount: amount,
-    currency: currency,
+            const token = Cookies.get("jwt_token");
 
-    order_id: orderId,
+            const url = "https://jobbybackend-1.onrender.com/payment/create";
 
-    name: "DevTinder",
-    description: "Connect Developers",
-
-    handler: async function (paymentResponse) {
-    try {
-        console.log("Payment Response:", paymentResponse);
-
-        const token = Cookies.get("jwt_token");
-
-        const response = await fetch(
-            "https://jobbybackend-1.onrender.com/payment/webhook",
-            {
+            const options = {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                     Authorization: `Bearer ${token}`
                 },
-                body: JSON.stringify({
-                    razorpay_payment_id: paymentResponse.razorpay_payment_id,
-                    razorpay_order_id: paymentResponse.razorpay_order_id,
-                    razorpay_signature: paymentResponse.razorpay_signature
-                })
+                body: JSON.stringify({ membershipType })
+            };
+
+            const res = await fetch(url, options);
+            const result = await res.json();
+
+            if (!res.ok || !result.success) {
+                throw new Error(result.message || "Order creation failed");
             }
-        );
 
-        const result = await response.json();
+            const { amount, currency, orderId, keyId } = result.data;
 
-        if (!response.ok) {
-            throw new Error(result.message || "Payment verification failed");
-        }
+            const op = {
+                key: keyId,
+                amount: amount,
+                currency: currency,
+                order_id: orderId,
 
-        alert("Payment successful! Membership activated.");
+                name: "DevTinder",
+                description: "Connect Developers",
 
-        console.log("Verification result:", result);
+                handler: function (paymentResponse) {
+                    console.log("Payment successful:", paymentResponse);
 
-    } catch (error) {
-        console.error("Payment verification error:", error);
-        alert(error.message);
-    } finally {
-        setLoading(false);
-    }
-}
-};
-    const rzy=new window.Razorpay(op)
-    rzy.open()
+                    alert(
+                        "Payment completed! Waiting for server confirmation."
+                    );
+
+                    setLoading(false);
+                },
+
+                modal: {
+                    ondismiss: function () {
+                        console.log("Payment window closed");
+                        setLoading(false);
+                    }
+                },
+
+                theme: {
+                    color: "#6366f1"
+                }
+            };
+
+            const rzy = new window.Razorpay(op);
+
+            rzy.on("payment.failed", function (response) {
+                console.error("Payment failed:", response.error);
+
+                alert(response.error.description);
+
+                setLoading(false);
+            });
+
+            rzy.open();
 
         } catch (error) {
             console.error("Payment error:", error);
+
             alert(error.message);
 
-        } finally {
             setLoading(false);
         }
     };
