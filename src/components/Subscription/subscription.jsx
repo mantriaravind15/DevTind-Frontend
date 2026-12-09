@@ -42,22 +42,22 @@ const Subscription = () => {
                 name: "DevTinder",
                 description: "Connect Developers",
 
-                handler: function (paymentResponse) {
-                    console.log("Payment successful:", paymentResponse);
+                // handler: function (paymentResponse) {
+                //     console.log("Payment successful:", paymentResponse);
 
-                    alert(
-                        "Payment completed! Waiting for server confirmation."
-                    );
+                //     alert(
+                //         "Payment completed! Waiting for server confirmation."
+                //     );
 
-                    setLoading(false);
-                },
+                //     setLoading(false);
+                // },
 
-                modal: {
-                    ondismiss: function () {
-                        console.log("Payment window closed");
-                        setLoading(false);
-                    }
-                },
+                // modal: {
+                //     ondismiss: function () {
+                //         console.log("Payment window closed");
+                //         setLoading(false);
+                //     }
+                // },
 
                 theme: {
                     color: "#6366f1"
