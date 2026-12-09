@@ -36,9 +36,44 @@ const op = {
     description: "Connect Developers",
 
     handler: async function (paymentResponse) {
-
+    try {
         console.log("Payment Response:", paymentResponse);
+
+        const token = Cookies.get("jwt_token");
+
+        const response = await fetch(
+            "https://jobbybackend-1.onrender.com/payment/verify",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                    razorpay_order_id: paymentResponse.razorpay_order_id,
+                    razorpay_signature: paymentResponse.razorpay_signature
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Payment verification failed");
+        }
+
+        alert("Payment successful! Membership activated.");
+
+        console.log("Verification result:", result);
+
+    } catch (error) {
+        console.error("Payment verification error:", error);
+        alert(error.message);
+    } finally {
+        setLoading(false);
     }
+}
 };
     const rzy=new window.Razorpay(op)
     rzy.open()
