@@ -42,7 +42,7 @@ const op = {
         const token = Cookies.get("jwt_token");
 
         const response = await fetch(
-            "https://jobbybackend-1.onrender.com/payment/verify",
+            "https://jobbybackend-1.onrender.com/payment/webhook",
             {
                 method: "POST",
                 headers: {
