@@ -1,5 +1,5 @@
 import io from 'socket.io-client'
 
 export const createSocketConnection=()=>{
-    return io("http://localhost:3000")
+    return io("https://jobbybackend-1.onrender.com")
 }
